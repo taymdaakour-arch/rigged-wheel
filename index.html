@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rigged Spinning Wheel</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+
+#wheel{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    margin:40px auto;
+    border:8px solid white;
+    background: conic-gradient(
+        #ff4d4d 0% 25%,
+        #4da6ff 25% 50%,
+        #4dff88 50% 75%,
+        #b84dff 75% 100%
+    );
+    transition: transform 3s cubic-bezier(.17,.67,.19,.99);
+}
+
+#pointer{
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-bottom:40px solid white;
+    margin:auto;
+}
+
+button{
+    padding:14px 28px;
+    font-size:18px;
+    background:#22c55e;
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#result{
+    font-size:26px;
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Spinning Wheel</h1>
+
+<div id="pointer"></div>
+<div id="wheel"></div>
+
+<br>
+<button onclick="spin()">SPIN</button>
+
+<div id="result"></div>
+
+<script>
+
+const winners = ["Maxi","Taym","Jack"];
+let spinNumber = 0;
+let rotation = 0;
+
+function spin(){
+    if(spinNumber >= winners.length) return;
+
+    rotation += 1440 + (spinNumber * 120);
+
+    document.getElementById("wheel").style.transform =
+        "rotate(" + rotation + "deg)";
+
+    setTimeout(()=>{
+        document.getElementById("result").innerHTML =
+            "Winner: " + winners[spinNumber];
+        spinNumber++;
+    },3000);
+}
+
+</script>
+
+</body>
